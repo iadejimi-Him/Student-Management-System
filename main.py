@@ -6,7 +6,7 @@
 
 import os
 
-from services.student_service import register_new_student, view_all_students
+from services.student_service import register_new_student, view_all_students,search_for_student
 
 
 
@@ -48,7 +48,7 @@ def main():
             view_all_students()
             
         elif choice == "3":
-            print("Search for Student")
+            search_for_student()
             
         elif choice == "4":
             print("Update Student Information")

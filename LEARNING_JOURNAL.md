@@ -45,8 +45,51 @@
 - Local and remote repositories synchronized.
 - Working tree clean.
 
-### Next Development Goal
-Implement the Search for a Student feature.
 
----
+## Milestone 2: Student Search Functionality
+
+**Date:** 30 November 2026
+
+### Work Completed
+- Implemented a student search function in the model layer.
+- Created a parameterised SQL SELECT query to retrieve student records using student numbers.
+- Implemented the search service to collect user input and display student information.
+- Integrated the search functionality into the main application menu (Option 3).
+- Added input validation to prevent empty student number searches.
+- Implemented handling for student records that do not exist.
+- Tested successful searches using an existing student record.
+- Tested unsuccessful searches using a non-existing student number.
+- Confirmed that the search feature works with PostgreSQL.
+
+### Features Implemented
+1. PostgreSQL database connection.
+2. Student registration.
+3. Automatic student ID generation.
+4. View all registered students.
+5. Search for students using their student numbers.
+6. Empty-input validation.
+7. Handling of unsuccessful search requests.
+
+### Skills Practised
+- Python functions and modular programming.
+- SQL SELECT statements with WHERE conditions.
+- Parameterised SQL queries.
+- PostgreSQL database retrieval.
+- Python variable assignment and function calls.
+- Input validation and error handling.
+- Testing and debugging Python applications.
+
+### Testing Results
+- Existing student search: Passed.
+- Empty student number validation: Passed.
+- Non-existing student search: Passed.
+
+### Current Project Status
+- Student registration working.
+- View all students working.
+- Search for student working.
+- Project documentation updated locally.
+- GitHub publication of Milestone 2 pending.
+
+
 

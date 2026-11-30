@@ -98,3 +98,38 @@ def get_all_students():
             
             connection.close()
         
+def search_student(student_number):
+    
+    connection = get_connection()
+    
+    if connection is None:
+        return None
+    
+    cursor = None
+    
+    try:
+        cursor = connection.cursor()
+        
+        query = """
+             SELECT *
+             FROM public.students
+             WHERE student_number = %s;
+             """
+             
+        cursor.execute(query, (student_number,))
+        
+        student = cursor.fetchone()
+        
+        return student
+    
+    except Exception as error:
+        print("Unable to search for student:", error)
+        return None
+    
+    finally:
+        if cursor is not None:
+            
+            cursor.close()
+            
+        connection.close()
+        

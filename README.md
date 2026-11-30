@@ -21,9 +21,11 @@ It is also a practical learning project focused on Python programming, relationa
 
 1. Student registration
 2. View all registered students
-3. PostgreSQL database connectivity
-4. Automatic student ID generation
-5. Secure database credential management using environment variables
+3. Search for students using their student number
+4. PostgreSQL database connectivity
+5. Automatic student ID generation
+6. Input validation and error handling
+7. Secure database credential management using environment variables
 
 ## Project Structure
 
@@ -68,13 +70,14 @@ Never upload your actual database password.
 - Python functions and modular programming
 - PostgreSQL database connectivity
 - SQL INSERT and SELECT operations
+- Parameterised SQL queries
 - Database transactions
+- Input validation and error handling
 - Environment variable management
 - Git and GitHub version control
 
 ## Future Improvements
 
-- Search for students
 - Update student information
 - Delete student records
 - Department management

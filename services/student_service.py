@@ -1,4 +1,4 @@
-from models.student import register_student, get_all_students
+from models.student import register_student, get_all_students, search_student
 
 def register_new_student():
     
@@ -79,5 +79,36 @@ def view_all_students():
     
     print(f"Total Students: {len(students)}")
         
-        
+
+def  search_for_student():
+    
+    print("\n===== SEARCH FOR STUDENT =====")
+    
+    student_number = input("Enter student number: ").strip()
+    
+    if not student_number:
+        print("Student number cannot be empty.")
+        return
+    
+    student = search_student(student_number)
+    
+    
+    
+    
+    if student is None:
+        print("No student found with that student number")
+        return
+    
+    print("\n===== STUDENT SEARCH RESULT =====")
+    
+    
+    print("Student ID:", student[0])
+    print("Student Number:", student[1])
+    print("First Name:", student[2])
+    print("Last Name:", student[3])
+    print("Email:", student[4] or "N/A")
+    print("Department ID:", student[5])
+    print("Gender:", student[6] or "N/A")
+    print("Date of Birth:", student[7] or "N/A")
+             
     
