@@ -89,7 +89,62 @@
 - View all students working.
 - Search for student working.
 - Project documentation updated locally.
-- GitHub publication of Milestone 2 pending.
+- Milestone 2 successfully published on GitHub.
 
+---
 
+## Milestone 3: Student Information Update Functionality
+
+**Date:** 2 December 2026
+
+### Work Completed
+- Implemented a student update function in the model layer.
+- Used a whitelist of permitted database fields to control which student information can be updated.
+- Created a service function that allows users to select the information they want to change.
+- Integrated the update functionality into the main application menu (Option 4).
+- Added validation for empty inputs, department IDs, gender, and date of birth.
+- Implemented handling for students who do not exist.
+- Used parameterised SQL queries to update student records.
+- Tested successful updates to student names and email addresses.
+- Restored the original test data after testing.
+- Tested invalid menu choices and invalid input values.
+- Confirmed that updated records are retrieved correctly from PostgreSQL.
+
+### Features Implemented
+1. Update student first name.
+2. Update student last name.
+3. Update student email.
+4. Update student department ID.
+5. Update student gender.
+6. Update student date of birth.
+7. Input validation and error handling.
+
+### Skills Practised
+- Python functions and modular programming.
+- SQL UPDATE statements.
+- Parameterised SQL queries.
+- Database transactions and rollback.
+- Input validation using Python.
+- Date validation using datetime.
+- Testing and debugging.
+- Separating application logic into model and service layers.
+
+### Testing Results
+- Successful first-name update: Passed.
+- Successful email update: Passed.
+- Restoring original email: Passed.
+- Non-existing student handling: Passed.
+- Invalid menu choice: Passed.
+- Invalid gender validation: Passed.
+- Non-numeric department ID validation: Passed.
+- Invalid date validation: Passed.
+- Python syntax checks: Passed for all three application files.
+
+### Current Project Status
+- Student registration working.
+- View all students working.
+- Student search working.
+- Student information update working.
+- Milestone 3 documentation updated locally.
+- GitHub publication of Milestone 3 pending.
 
