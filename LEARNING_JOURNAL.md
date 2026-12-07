@@ -1,4 +1,4 @@
-﻿# Student Management System – Learning Journal
+# Student Management System – Learning Journal
 
 ## Project Information
 - **Project:** Student Management System
@@ -45,6 +45,7 @@
 - Local and remote repositories synchronized.
 - Working tree clean.
 
+---
 
 ## Milestone 2: Student Search Functionality
 
@@ -145,6 +146,65 @@
 - View all students working.
 - Student search working.
 - Student information update working.
-- Milestone 3 documentation updated locally.
-- GitHub publication of Milestone 3 pending.
+- Milestone 3 successfully published on GitHub.
 
+---
+
+## Milestone 4: Student Deletion Functionality
+
+**Date:** 7 December 2026
+
+### Work Completed
+- Implemented a student deletion function in the model layer.
+- Created a service function to handle student deletion requests.
+- Integrated the deletion functionality into the main application menu (Option 5).
+- Implemented student number validation to prevent empty deletion requests.
+- Added a student existence check before attempting deletion.
+- Displayed student information before deletion to help users verify the selected record.
+- Implemented a confirmation prompt requiring the user to enter Y before deletion.
+- Added transaction handling using database commit and rollback.
+- Implemented error handling for deletion failures.
+- Tested successful deletion using a temporary student record.
+- Verified that the deleted student no longer exists in PostgreSQL.
+- Tested deletion cancellation to ensure existing student records remain intact.
+- Tested PostgreSQL foreign-key protection using a student with existing enrollments.
+- Confirmed that PostgreSQL prevents deletion of students referenced by enrollment records.
+
+### Features Implemented
+1. Delete student records using student numbers.
+2. Display student details before deletion.
+3. Require user confirmation before deletion.
+4. Handle unsuccessful deletion requests.
+5. Protect student records referenced by enrollment records.
+6. Preserve database referential integrity through PostgreSQL foreign-key constraints.
+
+### Skills Practised
+- SQL DELETE statements.
+- Python functions and modular programming.
+- Parameterised SQL queries.
+- Database transactions using COMMIT and ROLLBACK.
+- PostgreSQL foreign-key constraints.
+- Referential integrity.
+- Exception handling in Python.
+- Testing and debugging database operations.
+- Integrating model and service functions into a command-line application.
+
+### Testing Results
+- Python syntax checks for main.py, student_service.py, and student.py: Passed.
+- Main menu integration: Passed.
+- Successful student lookup before deletion: Passed.
+- Deletion cancellation using N: Passed.
+- Successful deletion using Y: Passed.
+- Database verification after deletion: Passed.
+- Foreign-key constraint protection: Passed.
+- Verification that an enrolled student's record and two enrollment records remained intact after a failed deletion: Passed.
+
+### Current Project Status
+- Student registration working.
+- View all students working.
+- Student search working.
+- Student information update working.
+- Student deletion working.
+- Database referential integrity protection tested.
+- Milestone 4 documentation updated locally.
+- GitHub publication pending.

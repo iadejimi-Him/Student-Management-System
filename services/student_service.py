@@ -1,11 +1,12 @@
-from datetime import datetime
+﻿from datetime import datetime
 
 from models.student import (
     register_student,
     get_all_students,
     search_student,
-    update_student
-    )
+    update_student,
+    delete_student
+)
 
 def register_new_student():
 
@@ -208,3 +209,50 @@ def update_student_information():
         print("Department ID:", updated_student[5])
         print("Gender:", updated_student[6] or "N/A")
         print("Date of Birth:", updated_student[7] or "N/A")
+
+
+def delete_student_record():
+
+
+    print("\n===== DELETE STUDENT RECORD =====")
+
+    student_number = input("Enter student number: ").strip()
+
+    if not student_number:
+        print("Student number cannot be empty.")
+        return
+
+    # Check wether the student exists
+    student = search_student(student_number)
+
+    if student is None:
+        print("No student found with that student number.")
+        return
+
+    # Display student details before deletion
+    print("\n===== STUDENT DETAILS =====")
+    print("Student ID:", student[0])
+    print("Student Number:", student[1])
+    print("First Name:", student[2])
+    print("Last Name:", student[3])
+    print("Email:", student[4] or "N/A")
+    print("Department ID:", student[5])
+    print("Gender:", student[6] or "N/A")
+    print("Date of Birth:", student[7] or "N/A")
+
+    # Request confirmation
+    confirmation = input(
+        "\nAre you sure you want to delete this student? (Y/N): "
+    ).strip().upper()
+
+    if confirmation != "Y":
+        print("Student deletion cancelled.")
+        return
+
+    # Delete student record
+    result = delete_student(student_number)
+
+    if result:
+        print("Student record has been deleted.")
+    else:
+        print("Unable to delete student record.")

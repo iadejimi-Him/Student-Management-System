@@ -1,4 +1,4 @@
-# ===============================
+﻿# ===============================
 
 # STUDENT MANAGEMENT SYSTEM
 
@@ -10,8 +10,9 @@ from services.student_service import (
     register_new_student,
     view_all_students,
     search_for_student,
-    update_student_information
-    )
+    update_student_information,
+    delete_student_record
+)
 
 
 
@@ -59,7 +60,7 @@ def main():
             update_student_information()
 
         elif choice == "5":
-            print("Delete Student")
+            delete_student_record()
 
         elif choice == "6":
             print("Manage Departments")

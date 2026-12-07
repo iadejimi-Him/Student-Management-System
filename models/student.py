@@ -188,3 +188,45 @@ def update_student(student_number, field, new_value):
             cursor.close()
 
         connection.close()
+
+
+
+def delete_student(student_number):
+
+    connection = get_connection()
+
+    if connection is None:
+        return False
+
+    cursor = None
+
+    try:
+
+        cursor = connection.cursor()
+
+        query = """
+            DELETE FROM public.students
+            WHERE student_number = %s;
+            """
+
+        cursor.execute(query, (student_number,))
+
+        if cursor.rowcount == 0:
+            print("No student record was deleted.")
+            connection.rollback()
+            return False
+        connection.commit()
+
+        print("Student deleted successfully!")
+        return True
+
+    except Exception as error:
+        connection.rollback()
+        print("Student deletion failed:", error)
+        return False
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()

@@ -1,4 +1,4 @@
-﻿# Student Management System
+# Student Management System
 
 A command-line Student Management System developed using Python and PostgreSQL.
 
@@ -29,10 +29,16 @@ It is also a practical learning project focused on Python programming, relationa
    - Department ID
    - Gender
    - Date of birth
-5. PostgreSQL database connectivity
-6. Automatic student ID generation
-7. Input validation and error handling
-8. Secure database credential management using environment variables
+5. Delete student records:
+   - Search for students before deletion
+   - Display student details for confirmation
+   - Require user confirmation before deletion
+   - Handle deletion errors caused by existing enrollment records
+   - Preserve database referential integrity
+6. PostgreSQL database connectivity
+7. Automatic student ID generation
+8. Input validation and error handling
+9. Secure database credential management using environment variables
 
 ## Project Structure
 
@@ -76,16 +82,16 @@ Never upload your actual database password.
 
 - Python functions and modular programming
 - PostgreSQL database connectivity
-- SQL INSERT and SELECT operations
+- SQL INSERT, SELECT, UPDATE and DELETE operations
 - Parameterised SQL queries
-- Database transactions
+- Database transactions and rollbacks
+- Foreign key constraints and referential integrity
 - Input validation and error handling
 - Environment variable management
 - Git and GitHub version control
 
 ## Future Improvements
 
-- Delete student records
 - Department management
 - Course management
 - Student enrollment management
