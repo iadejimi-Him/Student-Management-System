@@ -1,4 +1,4 @@
-# Student Management System – Learning Journal
+﻿# Student Management System – Learning Journal
 
 ## Project Information
 - **Project:** Student Management System
@@ -207,4 +207,4 @@
 - Student deletion working.
 - Database referential integrity protection tested.
 - Milestone 4 documentation updated locally.
-- GitHub publication pending.
+- Milestone 4 successfully published on GitHub.
