@@ -285,5 +285,6 @@
 - Department submenu integrated into the main application.
 - Database referential integrity protection tested.
 - README updated locally.
-- Milestone 5 documentation updated locally.
-- GitHub publication pending.
+- Milestone 5 documentation updated and published to GitHub.
+- GitHub publication: Published.
+- Commit: 10268db (Add department management functionality).
