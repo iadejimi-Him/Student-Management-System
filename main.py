@@ -14,6 +14,8 @@ from services.student_service import (
     delete_student_record
 )
 
+from services.department_service import manage_departments
+
 
 
 def display_menu():
@@ -63,7 +65,7 @@ def main():
             delete_student_record()
 
         elif choice == "6":
-            print("Manage Departments")
+            manage_departments()
 
         elif choice == "7":
             print("Manage Courses")

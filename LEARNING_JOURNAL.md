@@ -208,3 +208,82 @@
 - Database referential integrity protection tested.
 - Milestone 4 documentation updated locally.
 - Milestone 4 successfully published on GitHub.
+
+
+---
+
+## Milestone 5: Department Management Functionality
+
+**Date:** 7 December 2026
+
+### Work Completed
+- Inspected the existing PostgreSQL department table and its foreign-key relationships.
+- Configured automatic department ID generation using a PostgreSQL identity column.
+- Synchronized the department ID sequence with existing department records.
+- Implemented department retrieval in the model layer.
+- Implemented department registration with automatically generated IDs.
+- Implemented department search using department ID.
+- Implemented department information updates.
+- Implemented department deletion with transaction handling and rollback.
+- Created a department service layer to handle user interaction and input validation.
+- Added a Department Management submenu to the main application.
+- Integrated the submenu into the main menu (Option 6).
+- Added validation for empty department names and invalid department IDs.
+- Implemented optional department codes.
+- Tested successful registration, searching, updating, and deletion.
+- Restored original department data after testing.
+- Tested PostgreSQL foreign-key protection by attempting to delete a department linked to existing student records.
+- Confirmed that PostgreSQL rejected the deletion and preserved the department record.
+- Updated the README to document department management functionality.
+
+### Features Implemented
+1. View all departments.
+2. Register new departments.
+3. Search departments using department ID.
+4. Update department names and codes.
+5. Delete departments with user confirmation.
+6. Automatically generate department IDs.
+7. Handle deletion failures caused by existing student or course references.
+8. Department Management submenu integrated into the main application.
+9. Preserve database referential integrity.
+
+### Skills Practised
+- Python functions and modular programming.
+- PostgreSQL identity columns and sequence management.
+- SQL INSERT, SELECT, UPDATE and DELETE statements.
+- Parameterised SQL queries.
+- Database transactions and rollback.
+- PostgreSQL foreign-key constraints.
+- Referential integrity.
+- Input validation and exception handling.
+- Separating model and service layers.
+- Integrating application submenus.
+- Testing and debugging database operations.
+
+### Testing Results
+- Python syntax checks for department model, department service, and main application: Passed.
+- Department retrieval: Passed.
+- Department registration: Passed.
+- Automatic department ID generation: Passed.
+- Department search: Passed.
+- Department update: Passed.
+- Department deletion: Passed.
+- Main menu and department submenu integration: Passed.
+- Return from department submenu to main menu: Passed.
+- Foreign-key constraint protection: Passed.
+- Verification that a department referenced by students remained intact after a failed deletion: Passed.
+- Restoration of original department data: Passed.
+- Final database verification confirming the original 10 departments: Passed.
+
+### Current Project Status
+- Student registration working.
+- View all students working.
+- Student search working.
+- Student information update working.
+- Student deletion working.
+- Department management working.
+- Department submenu integrated into the main application.
+- Database referential integrity protection tested.
+- README updated locally.
+- Milestone 5 documentation updated locally.
+- GitHub publication pending.
