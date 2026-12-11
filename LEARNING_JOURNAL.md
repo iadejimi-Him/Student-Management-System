@@ -288,3 +288,89 @@
 - Milestone 5 documentation updated and published to GitHub.
 - GitHub publication: Published.
 - Commit: 10268db (Add department management functionality).
+---
+
+## Milestone 6: Course Management Functionality
+
+**Date:** 11 December 2026
+
+### Work Completed
+- Inspected the existing PostgreSQL courses table, its columns, constraints, and foreign-key relationships.
+- Configured automatic course ID generation using a PostgreSQL identity column.
+- Synchronized the course ID sequence with existing course records.
+- Implemented course retrieval in the model layer, including a JOIN with the departments table to display department names.
+- Implemented course registration with automatically generated IDs.
+- Implemented course search using course ID.
+- Implemented course information updates.
+- Implemented course deletion with transaction handling and rollback.
+- Created a course service layer to handle user interaction, input validation, and error handling.
+- Added validation for course codes, course names, course units, and department IDs.
+- Enforced course unit validation between 1 and 6.
+- Added a Course Management submenu with options to view, register, search, update, and delete courses.
+- Integrated Course Management into the main application menu (Option 7).
+- Implemented confirmation prompts before course updates and deletions.
+- Tested successful course registration, searching, updating, and deletion.
+- Tested duplicate course code protection through PostgreSQL unique constraints.
+- Tested invalid department references through PostgreSQL foreign-key constraints.
+- Tested deletion cancellation and confirmed that existing course records remain intact.
+- Tested PostgreSQL foreign-key protection by attempting to delete a course referenced by enrollment records.
+- Confirmed that PostgreSQL rejected the deletion and preserved the course record.
+- Removed temporary test records and verified that the original 30 courses remained.
+- Updated the README to document course management functionality.
+
+### Features Implemented
+1. View all courses with their associated department names.
+2. Register new courses.
+3. Search courses using course ID.
+4. Update course codes, names, units, and department assignments.
+5. Delete courses with user confirmation.
+6. Automatically generate course IDs using PostgreSQL identity columns.
+7. Validate course codes, course names, course units, and department IDs.
+8. Prevent duplicate course codes.
+9. Protect courses referenced by existing enrollment records.
+10. Course Management submenu integrated into the main application.
+
+### Skills Practised
+- Python functions and modular programming.
+- PostgreSQL identity columns and sequence management.
+- SQL INSERT, SELECT, UPDATE and DELETE statements.
+- SQL JOIN operations.
+- Parameterised SQL queries.
+- Database transactions using COMMIT and ROLLBACK.
+- PostgreSQL primary-key, unique, CHECK, and foreign-key constraints.
+- Referential integrity.
+- Input validation and exception handling.
+- Separating model and service layers.
+- Integrating application submenus.
+- Testing and debugging database operations.
+
+### Testing Results
+- Python syntax checks for course model, course service, and main application: Passed.
+- Full project compilation using compileall: Passed.
+- Course retrieval with department names: Passed.
+- Course registration: Passed.
+- Automatic course ID generation: Passed.
+- Duplicate course code rejection: Passed.
+- Invalid department reference rejection: Passed.
+- Course search: Passed.
+- Course update: Passed.
+- Course update cancellation: Passed.
+- Course deletion: Passed.
+- Course deletion cancellation: Passed.
+- Non-numeric course ID validation: Passed.
+- Non-existing course handling: Passed.
+- Foreign-key constraint protection for enrolled courses: Passed.
+- Verification that a course referenced by enrollments remained intact after a failed deletion: Passed.
+- Main menu and Course Management submenu integration: Passed.
+- Return from Course Management submenu to main menu: Passed.
+- Final database verification confirming the original 30 courses and no remaining temporary test courses: Passed.
+
+### Current Project Status
+- Student management working.
+- Department management working.
+- Course management working.
+- Student, Department, and Course Management submenus integrated into the application.
+- Database referential integrity protection tested.
+- README updated locally.
+- Milestone 6 implementation and testing completed.
+- GitHub publication: Pending.

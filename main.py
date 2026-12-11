@@ -15,6 +15,7 @@ from services.student_service import (
 )
 
 from services.department_service import manage_departments
+from services.course_service import manage_courses
 
 
 
@@ -68,7 +69,7 @@ def main():
             manage_departments()
 
         elif choice == "7":
-            print("Manage Courses")
+            manage_courses()
 
         elif choice == "8":
             print("Manage Enrollments")

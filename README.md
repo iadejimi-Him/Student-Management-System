@@ -4,7 +4,7 @@ A command-line Student Management System developed using Python and PostgreSQL.
 
 ## Project Overview
 
-This project manages student records and department information through a Python application connected to a PostgreSQL database.
+This project manages student records, department information, and course information through a Python application connected to a PostgreSQL database.
 
 It is also a practical learning project focused on Python programming, relational database management, SQL queries, database connectivity, and software development practices.
 
@@ -53,15 +53,40 @@ It is also a practical learning project focused on Python programming, relationa
 6. Automatically generate department IDs using PostgreSQL identity columns.
 7. Validate user input and handle database errors.
 
+### Course Management
+
+1. View all courses, including their associated department names.
+2. Register new courses:
+   - Course code
+   - Course name
+   - Course unit
+   - Department ID
+3. Search for courses using course ID.
+4. Update course information:
+   - Course code
+   - Course name
+   - Course unit
+   - Department ID
+5. Delete courses:
+   - Display course details before deletion.
+   - Require user confirmation.
+   - Prevent deletion of courses linked to existing enrollment records.
+6. Automatically generate course IDs using PostgreSQL identity columns.
+7. Validate course codes, course names, course units, and department IDs.
+8. Enforce database constraints, including unique course codes and valid department references.
+9. Restrict course units to values between 1 and 6.
+
 ### General Features
 
 - PostgreSQL database connectivity.
-- Automatic student ID generation.
+- Automatic ID generation using identity columns.
 - Input validation and error handling.
 - Parameterised SQL queries.
 - Secure database credential management using environment variables.
-- Modular application structure.
-- Main menu and department management submenu.
+- Modular application structure separating models and services.
+- Main menu with dedicated department and course management submenus.
+- Database transactions with commit and rollback handling.
+- Referential integrity through PostgreSQL foreign key constraints.
 
 ## Project Structure
 
@@ -73,11 +98,13 @@ Student_Management_System/
 │
 ├── models/
 │   ├── student.py
-│   └── departments.py
+│   ├── departments.py
+│   └── courses.py
 │
 ├── services/
 │   ├── student_service.py
-│   └── department_service.py
+│   ├── department_service.py
+│   └── course_service.py
 │
 ├── utils/
 │
@@ -124,17 +151,18 @@ Never upload your actual database password.
 - SQL INSERT, SELECT, UPDATE and DELETE operations.
 - Parameterised SQL queries.
 - Database transactions and rollbacks.
-- Foreign key constraints and referential integrity.
+- Primary keys, unique constraints and foreign keys.
+- Database identity columns and automatic ID generation.
+- Referential integrity.
 - Input validation and error handling.
 - Environment variable management.
 - Git and GitHub version control.
 
 ## Future Improvements
 
-- Course management.
 - Student enrollment management.
-- Student reports.
-- Final testing and project improvements.
+- Student reports and academic performance summaries.
+- Comprehensive system testing and final improvements.
 
 ## Author
 
