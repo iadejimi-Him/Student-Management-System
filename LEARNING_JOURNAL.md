@@ -371,6 +371,7 @@
 - Course management working.
 - Student, Department, and Course Management submenus integrated into the application.
 - Database referential integrity protection tested.
-- README updated locally.
+- README updated and published to GitHub.
 - Milestone 6 implementation and testing completed.
-- GitHub publication: Pending.
+- GitHub publication: Published.
+- Commit: 44ba697 (Add course management functionality).
