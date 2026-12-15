@@ -375,3 +375,88 @@
 - Milestone 6 implementation and testing completed.
 - GitHub publication: Published.
 - Commit: 44ba697 (Add course management functionality).
+---
+
+## Milestone 7: Student Enrollment Management Functionality
+
+**Date:** 14 December 2026
+
+### Work Completed
+- Inspected the existing PostgreSQL enrollments table, its columns, constraints, and foreign-key relationships.
+- Implemented enrollment retrieval in the model layer using SQL JOIN operations to retrieve related student and course information.
+- Implemented student enrollment registration with automatically generated enrollment IDs.
+- Implemented enrollment search using enrollment ID.
+- Implemented enrollment information updates.
+- Implemented enrollment deletion with transaction handling and rollback.
+- Created an enrollment service layer to handle user interaction, input validation, and error handling.
+- Added validation for academic year format and semester selection.
+- Implemented student and course existence checks before registration and updates.
+- Added duplicate enrollment protection using PostgreSQL unique constraints.
+- Added friendly error handling for duplicate enrollment attempts.
+- Added an Enrollment Management submenu with options to view, register, search, update, and delete enrollments.
+- Integrated Enrollment Management into the main application menu (Option 8).
+- Implemented confirmation prompts before enrollment updates and deletions.
+- Tested successful enrollment registration, searching, updating, and deletion.
+- Tested update and deletion cancellation to ensure existing records remain unchanged.
+- Tested invalid menu selection and submenu navigation.
+- Removed temporary test enrollment records and verified that the five original enrollment records remained intact.
+- Updated the README to document enrollment management functionality.
+
+### Features Implemented
+1. View all student enrollments with student and course details.
+2. Register students for courses.
+3. Search enrollments using enrollment ID.
+4. Update academic year, semester, student ID, and course ID.
+5. Delete enrollment records with user confirmation.
+6. Automatically generate enrollment IDs using PostgreSQL identity columns.
+7. Validate academic year and semester inputs.
+8. Verify student and course records before registration and updates.
+9. Prevent duplicate student-course enrollments for the same academic year and semester.
+10. Enrollment Management submenu integrated into the main application.
+
+### Skills Practised
+- Python functions and modular programming.
+- SQL INSERT, SELECT, UPDATE and DELETE statements.
+- SQL JOIN operations.
+- Parameterised SQL queries.
+- PostgreSQL identity columns.
+- Composite unique constraints.
+- Primary-key and foreign-key constraints.
+- Database transactions using COMMIT and ROLLBACK.
+- Exception handling using psycopg2.
+- Input validation and error handling.
+- Referential integrity.
+- Separating model and service layers.
+- Integrating application submenus.
+- Testing and debugging database operations.
+
+### Testing Results
+- Python syntax checks: Passed.
+- Full project compilation using compileall: Passed.
+- Enrollment retrieval with student and course details: Passed.
+- Enrollment registration: Passed.
+- Automatic enrollment ID generation: Passed.
+- Duplicate enrollment rejection: Passed.
+- Academic year and semester validation: Tested.
+- Student and course existence checks: Tested.
+- Enrollment search: Passed.
+- Enrollment update: Passed.
+- Enrollment update cancellation: Passed.
+- Enrollment deletion: Passed.
+- Enrollment deletion cancellation: Passed.
+- Duplicate enrollment update protection: Passed.
+- Invalid submenu choice handling: Passed.
+- Main menu and Enrollment Management submenu integration: Passed.
+- Return from Enrollment Management submenu to main menu: Passed.
+- Final database verification confirming the five original enrollment records remained intact: Passed.
+
+### Current Project Status
+- Student management working.
+- Department management working.
+- Course management working.
+- Enrollment management working.
+- Student, Department, Course, and Enrollment Management submenus integrated into the application.
+- Database referential integrity protection implemented and tested.
+- README updated locally.
+- Milestone 7 implementation and testing completed.
+- GitHub publication: Pending.
