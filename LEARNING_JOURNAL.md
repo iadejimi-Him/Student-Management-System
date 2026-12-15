@@ -460,3 +460,73 @@
 - README updated locally.
 - Milestone 7 implementation and testing completed.
 - GitHub publication: Pending.
+---
+
+## Milestone 8: Academic Reports and Statistics
+
+**Date:** 14 December 2026
+
+### Work Completed
+- Inspected the existing PostgreSQL tables and relationships required for academic reporting.
+- Created `models/reports.py` to implement database queries for academic and administrative reports.
+- Implemented general system statistics using SQL COUNT operations.
+- Implemented student distribution reports grouped by department.
+- Implemented course distribution reports grouped by department.
+- Implemented enrollment statistics grouped by academic year and semester.
+- Implemented an academic performance report by joining results, enrollments, students, courses, and departments.
+- Created `services/reports_service.py` to handle report presentation and user interaction.
+- Implemented a Reports submenu with five reporting options.
+- Integrated the Reports submenu into the main application menu (Option 9).
+- Tested all five reports using existing PostgreSQL records.
+- Verified that the Reports submenu returns correctly to the main menu.
+
+### Features Implemented
+1. General system statistics.
+2. Students per department report.
+3. Courses per department report.
+4. Enrollment statistics by academic year and semester.
+5. Academic performance report displaying CA, examination, and total scores.
+6. Reports submenu integrated into the main application.
+7. Database retrieval and error handling through the model layer.
+
+### Skills Practised
+- Python functions and modular programming.
+- SQL aggregate functions, including COUNT.
+- SQL GROUP BY and ORDER BY clauses.
+- SQL LEFT JOIN and INNER JOIN operations.
+- Retrieving related records from multiple PostgreSQL tables.
+- Academic data reporting.
+- Separating database queries from presentation logic.
+- Integrating application submenus.
+- Testing and debugging database queries.
+
+### Testing Results
+- General statistics report: Passed.
+- Students per department report: Passed.
+- Courses per department report: Passed.
+- Enrollment statistics report: Passed.
+- Academic performance report: Passed.
+- Reports submenu navigation: Passed.
+- Return from Reports submenu to main menu: Passed.
+- Python syntax check for `reports_service.py`: Passed.
+- Main application syntax check: Passed.
+- Full project compilation using `compileall`: Passed.
+
+### Verified Database Statistics
+- Total students: 16.
+- Total departments: 10.
+- Total courses: 30.
+- Total enrollments: 5.
+- Total academic performance records retrieved: 5.
+
+### Current Project Status
+- Student management working.
+- Department management working.
+- Course management working.
+- Enrollment management working.
+- Academic reports and statistics working.
+- All management and reporting submenus integrated into the main application.
+- Database relationships and referential integrity maintained.
+- README updated locally.
+- Milestone 8 implementation and testing completed.
+- GitHub publication: Pending.

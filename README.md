@@ -98,6 +98,28 @@ It is also a practical learning project focused on Python programming, relationa
 8. Prevent duplicate enrollment of the same student in the same course, academic year, and semester.
 9. Automatically generate enrollment IDs using PostgreSQL identity columns.
 10. Handle database errors and maintain referential integrity.
+### Academic Reports and Statistics
+
+The system provides a reporting module for retrieving useful academic and administrative information from the PostgreSQL database.
+
+1. Generate general system statistics:
+   - Total number of students.
+   - Total number of departments.
+   - Total number of courses.
+   - Total number of enrollments.
+2. View the number of students in each department.
+3. View the number of courses in each department.
+4. View enrollment statistics grouped by academic year and semester.
+5. Generate academic performance reports showing:
+   - Student number and name.
+   - Department.
+   - Course code and course name.
+   - Academic year and semester.
+   - Continuous Assessment (CA) score.
+   - Examination score.
+   - Total score.
+6. Use SQL aggregate functions, GROUP BY, LEFT JOIN, and INNER JOIN to generate reports.
+7. Access all reports through the Reports submenu integrated into the main application (Option 9).
 
 ### General Features
 
@@ -114,30 +136,19 @@ It is also a practical learning project focused on Python programming, relationa
 ## Project Structure
 
 ```text
-Student_Management_System/
-│
-├── database/
-│   └── db_connection.py
-│
 ├── models/
 │   ├── student.py
 │   ├── departments.py
 │   ├── courses.py
-│   └── enrollments.py
+│   ├── enrollments.py
+│   └── reports.py
 │
 ├── services/
 │   ├── student_service.py
 │   ├── department_service.py
 │   ├── course_service.py
-│   └── enrollment_service.py
-│
-├── utils/
-│
-├── main.py
-├── requirements.txt
-├── .gitignore
-├── README.md
-└── LEARNING_JOURNAL.md
+│   ├── enrollment_service.py
+│   └── reports_service.py
 ```
 
 ## Setup Instructions
@@ -189,7 +200,7 @@ Never upload your actual database password.
 - Git and GitHub version control.
 ## Future Improvements
 
-- Student reports and academic performance summaries.
+- - Automated report export to PDF and Excel.
 - Comprehensive system testing and final improvements.
 - Graphical user interface (GUI) or web-based interface.
 - Authentication and role-based access control.
