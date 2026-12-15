@@ -598,4 +598,4 @@
 - PostgreSQL relationships and referential integrity maintained.
 - README updated locally.
 - Milestone 9 implementation and functional testing completed.
-- GitHub publication: Pending.
+- GitHub publication: Published.
