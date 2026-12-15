@@ -459,7 +459,7 @@
 - Database referential integrity protection implemented and tested.
 - README updated locally.
 - Milestone 7 implementation and testing completed.
-- GitHub publication: Pending.
+- GitHub publication: Published.
 ---
 
 ## Milestone 8: Academic Reports and Statistics
@@ -529,4 +529,4 @@
 - Database relationships and referential integrity maintained.
 - README updated locally.
 - Milestone 8 implementation and testing completed.
-- GitHub publication: Pending.
+- GitHub publication: Published
