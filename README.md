@@ -141,14 +141,16 @@ The system provides a reporting module for retrieving useful academic and admini
 │   ├── departments.py
 │   ├── courses.py
 │   ├── enrollments.py
-│   └── reports.py
+│   ├── reports.py
+│   └── results.py
 │
 ├── services/
 │   ├── student_service.py
 │   ├── department_service.py
 │   ├── course_service.py
 │   ├── enrollment_service.py
-│   └── reports_service.py
+│   ├── reports_service.py
+│   └── results_service.py
 ```
 
 ## Setup Instructions
@@ -198,9 +200,16 @@ Never upload your actual database password.
 - Input validation and error handling.
 - Environment variable management.
 - Git and GitHub version control.
+- Academic result management and score processing.
+- Validation of continuous assessment and examination scores.
+- PostgreSQL generated columns for automatic total score calculation.
+- SQL UPDATE and DELETE operations for academic results.
+- Handling unique and foreign key constraint violations.
+- Retrieving academic results using multiple SQL JOIN operations.
+- Separation of database operations and business logic.
 ## Future Improvements
 
-- - Automated report export to PDF and Excel.
+- Automated report export to PDF and Excel.
 - Comprehensive system testing and final improvements.
 - Graphical user interface (GUI) or web-based interface.
 - Authentication and role-based access control.

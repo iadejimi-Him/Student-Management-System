@@ -1,4 +1,4 @@
-﻿# ===============================
+# ===============================
 
 # STUDENT MANAGEMENT SYSTEM
 
@@ -18,6 +18,7 @@ from services.department_service import manage_departments
 from services.course_service import manage_courses
 from services.enrollment_service import manage_enrollments
 from services.reports_service import generate_reports
+from services.results_service import results_menu
 
 
 
@@ -36,6 +37,7 @@ def display_menu():
     print("7. Manage Courses")
     print("8. Manage Enrollments")
     print("9. Generate Student Reports")
+    print("10. Manage Results")
     print("0. Exit Application")
 
     print("=======================")
@@ -78,6 +80,9 @@ def main():
 
         elif choice == "9":
             generate_reports()
+
+        elif choice == "10":
+            results_menu()
 
         elif choice == "0":
             print("Thank you for using the Student Management System")

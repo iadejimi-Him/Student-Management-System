@@ -529,4 +529,73 @@
 - Database relationships and referential integrity maintained.
 - README updated locally.
 - Milestone 8 implementation and testing completed.
-- GitHub publication: Published
+- GitHub publication: Published.
+---
+
+## Milestone 9: Results Management
+
+**Date:** 15 December 2026
+
+### Work Completed
+- Inspected the PostgreSQL results table and its constraints.
+- Created `models/results.py` to implement database operations for academic results.
+- Implemented result registration using enrollment IDs.
+- Implemented retrieval of all academic results.
+- Implemented result searching using result IDs.
+- Implemented result score updates.
+- Implemented result deletion.
+- Created `services/results_service.py` to handle business logic, input validation, and result presentation.
+- Implemented a Results Management submenu with five operations.
+- Integrated Results Management into the main application menu (Option 10).
+- Implemented CA score validation (0–40).
+- Implemented examination score validation (0–60).
+- Used PostgreSQL generated columns to calculate total scores automatically.
+- Implemented error handling for invalid enrollment references and duplicate result registrations.
+
+### Features Implemented
+1. Register student results.
+2. View all registered results.
+3. Search for results using Result ID.
+4. Update continuous assessment and examination scores.
+5. Delete results with confirmation.
+6. Automatic total score calculation out of 100.
+7. Results Management submenu integrated into the main application.
+
+### Skills Practised
+- Python functions and modular programming.
+- SQL INSERT, SELECT, UPDATE and DELETE operations.
+- SQL JOIN operations across related database tables.
+- PostgreSQL generated columns.
+- Database constraints and referential integrity.
+- Score validation and input handling.
+- Exception handling for database operations.
+- Database transaction management using commit and rollback.
+- Separation of database operations from business logic.
+- Integration and testing of application submenus.
+
+### Testing Results
+- Results model syntax check: Passed.
+- Results service syntax check: Passed.
+- Main application syntax check: Passed.
+- Result registration: Passed.
+- View all results: Passed.
+- Search result: Passed.
+- Update result: Passed.
+- Delete result: Passed.
+- Automatic total score recalculation: Passed.
+- Invalid enrollment ID rejection through foreign key constraint: Passed.
+- Main menu and Results Management submenu integration: Passed.
+- Results submenu navigation: Tested.
+
+### Current Project Status
+- Student management working.
+- Department management working.
+- Course management working.
+- Enrollment management working.
+- Academic reports and statistics working.
+- Results management working.
+- All management and reporting submenus integrated into the main application.
+- PostgreSQL relationships and referential integrity maintained.
+- README updated locally.
+- Milestone 9 implementation and functional testing completed.
+- GitHub publication: Pending.
