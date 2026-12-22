@@ -1,7 +1,6 @@
+﻿
 # ===============================
-
 # STUDENT MANAGEMENT SYSTEM
-
 # ===============================
 
 import os
@@ -20,81 +19,133 @@ from services.enrollment_service import manage_enrollments
 from services.reports_service import generate_reports
 from services.results_service import results_menu
 
+from services.auth_service import (
+    login_user,
+    register_user,
+    manage_user_accounts
+)
+
+from utils.permissions import (
+    has_permission,
+    require_permission
+)
 
 
-def display_menu():
+def clear_screen():
+    """Clear the terminal screen."""
+
+    os.system("cls" if os.name == "nt" else "clear")
+
+
+def display_menu(current_user):
+    """Display menu options based on user permissions."""
+
     print("\n================================")
     print("      STUDENT MANAGEMENT SYSTEM")
-    print("===================")
+    print("================================")
 
+    print("Logged in as:", current_user["username"])
+    print("Role:", current_user["role"])
 
-    print("1. Register New Student")
-    print("2. View All Students")
-    print("3. Search for Student")
-    print("4. Update Student Information")
-    print("5. Delete Student")
-    print("6. Manage Departments")
-    print("7. Manage Courses")
-    print("8. Manage Enrollments")
-    print("9. Generate Student Reports")
-    print("10. Manage Results")
-    print("0. Exit Application")
+    print("--------------------------------")
 
-    print("=======================")
+    menu_items = [
+        ("1", "Register New Student", "register_student"),
+        ("2", "View All Students", "view_students"),
+        ("3", "Search for Student", "search_student"),
+        ("4", "Update Student Information", "update_student"),
+        ("5", "Delete Student", "delete_student"),
+        ("6", "Manage Departments", "manage_departments"),
+        ("7", "Manage Courses", "manage_courses"),
+        ("8", "Manage Enrollments", "manage_enrollments"),
+        ("9", "Generate Student Reports", "generate_reports"),
+        ("10", "Manage Results", "manage_results"),
+        ("11", "Create Staff Account", "manage_users"),
+        ("12", "Manage User Accounts", "manage_users")
+    ]
+
+    for choice, description, permission in menu_items:
+
+        if has_permission(current_user, permission):
+            print(f"{choice}. {description}")
+
+    print("--------------------------------")
+    print("0. Logout")
+    print("99. Exit Application")
+    print("================================")
+
 
 def main():
+    """Run the authenticated Student Management System."""
+
     while True:
 
-        os.system("cls") # this clear the terminal output
+        clear_screen()
 
+        print("\n================================")
+        print("      STUDENT MANAGEMENT SYSTEM")
+        print("================================")
+        print("Please log in to continue.")
 
-        display_menu()
+        current_user = login_user()
 
-        choice = input("Enter your choice: ").strip()
+        if current_user is None:
 
+            retry = input(
+                "\nPress Enter to try login again or type Q to quit: "
+            ).strip().lower()
 
+            if retry == "q":
+                print("Application closed.")
+                break
 
-        if choice == "1":
-            register_new_student()
+            continue
 
-        elif choice == "2":
-            view_all_students()
+        # Available application operations and their permissions.
+        actions = {
+            "1": ("register_student", register_new_student),
+            "2": ("view_students", view_all_students),
+            "3": ("search_student", search_for_student),
+            "4": ("update_student", update_student_information),
+            "5": ("delete_student", delete_student_record),
+            "6": ("manage_departments", manage_departments),
+            "7": ("manage_courses", manage_courses),
+            "8": ("manage_enrollments", manage_enrollments),
+            "9": ("generate_reports", generate_reports),
+            "10": ("manage_results", results_menu),
+            "11": ("manage_users", lambda: register_user(current_user)),
+            "12": ("manage_users", lambda: manage_user_accounts(current_user))
+        }
 
-        elif choice == "3":
-            search_for_student()
+        # Authenticated user session.
+        while True:
 
-        elif choice == "4":
-            update_student_information()
+            clear_screen()
 
-        elif choice == "5":
-            delete_student_record()
+            display_menu(current_user)
 
-        elif choice == "6":
-            manage_departments()
+            choice = input("Enter your choice: ").strip()
 
-        elif choice == "7":
-            manage_courses()
+            if choice == "0":
+                print("\nYou have been logged out.")
+                input("Press Enter to continue...")
+                break
 
-        elif choice == "8":
-            manage_enrollments()
+            elif choice == "99":
+                print("\nThank you for using the Student Management System.")
+                return
 
-        elif choice == "9":
-            generate_reports()
+            elif choice in actions:
 
-        elif choice == "10":
-            results_menu()
+                permission, action = actions[choice]
 
-        elif choice == "0":
-            print("Thank you for using the Student Management System")
+                if require_permission(current_user, permission):
+                    action()
 
-            break
+            else:
+                print("\nInvalid choice. Please try again.")
 
-
-        else:
-            print("Invalid choice. Please try again.")
-
-
-        input("\n press Enter to continue...")
+            input("\nPress Enter to continue...")
 
 
 if __name__ == "__main__":

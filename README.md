@@ -1,4 +1,4 @@
-﻿# Student Management System
+# Student Management System
 
 A command-line Student Management System developed using Python and PostgreSQL.
 
@@ -120,6 +120,32 @@ The system provides a reporting module for retrieving useful academic and admini
    - Total score.
 6. Use SQL aggregate functions, GROUP BY, LEFT JOIN, and INNER JOIN to generate reports.
 7. Access all reports through the Reports submenu integrated into the main application (Option 9).
+### Results Management
+
+1. Register student academic results using enrollment IDs.
+2. View all registered academic results.
+3. Search for results using Result ID.
+4. Update Continuous Assessment and examination scores.
+5. Delete results with user confirmation.
+6. Validate CA scores between 0 and 40.
+7. Validate examination scores between 0 and 60.
+8. Automatically calculate total scores out of 100 using PostgreSQL generated columns.
+
+### User Authentication and Role-Based Access Control
+
+The application includes an authentication system that controls access based on user roles.
+
+1. Secure user login and logout.
+2. Password hashing using Python's built-in scrypt algorithm.
+3. Two user roles:
+   - Administrator
+   - Staff
+4. Role-based permissions for application operations.
+5. Administrator-controlled Staff account registration.
+6. User account management, including activation and deactivation.
+7. Protection against deactivating the last active Administrator.
+8. One-time initial Administrator account setup.
+9. Restricted menu options based on the authenticated user's permissions.
 
 ### General Features
 
@@ -128,21 +154,30 @@ The system provides a reporting module for retrieving useful academic and admini
 - Input validation and error handling.
 - Parameterised SQL queries.
 - Secure database credential management using environment variables.
-- Modular application structure separating models and services.
-- Main menu with dedicated department,course, and enrollment management submenus.
+- Password hashing and verification using scrypt.
+- User authentication and session management.
+- Role-based access control for Administrator and Staff users.
+- Administrator-controlled user account management.
+- Modular application structure separating models, services, database operations, and utilities.
+- Permission-controlled application menus.
 - Database transactions with commit and rollback handling.
 - Referential integrity through PostgreSQL foreign key constraints.
 
 ## Project Structure
-
 ```text
+Student_Management_System/
+│
+├── database/
+│   └── db_connection.py
+│
 ├── models/
 │   ├── student.py
 │   ├── departments.py
 │   ├── courses.py
 │   ├── enrollments.py
 │   ├── reports.py
-│   └── results.py
+│   ├── results.py
+│   └── users.py
 │
 ├── services/
 │   ├── student_service.py
@@ -150,37 +185,67 @@ The system provides a reporting module for retrieving useful academic and admini
 │   ├── course_service.py
 │   ├── enrollment_service.py
 │   ├── reports_service.py
-│   └── results_service.py
+│   ├── results_service.py
+│   └── auth_service.py
+│
+├── utils/
+│   ├── security.py
+│   └── permissions.py
+│
+├── setup_admin.py
+├── main.py
+├── requirements.txt
+├── README.md
+├── LEARNING_JOURNAL.md
+└── .gitignore
 ```
-
 ## Setup Instructions
 
 1. Clone this repository.
+
 2. Create and activate a Python virtual environment.
+
 3. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Create a `.env` file in the project root and add:
+4. Create a `.env` file in the project root:
 
    ```env
    DB_PASSWORD=your_postgresql_password
    ```
 
 5. Create the PostgreSQL database named `student_management_db`.
-6. Run the application:
+
+6. Ensure all required application tables, including the `users` table, have been created.
+
+7. Create the initial Administrator account:
+
+   ```bash
+   python setup_admin.py
+   ```
+
+8. Start the application:
 
    ```bash
    python main.py
    ```
 
+9. Log in using your Administrator credentials.
+
+**Note:** Initial Administrator setup is only permitted when no Administrator account exists.
+
 ## Security
 
-Database credentials are stored in a local `.env` file and excluded from version control through `.gitignore`.
+- Database credentials are stored in a local `.env` file and excluded from version control through `.gitignore`.
+- Passwords are hashed using Python's scrypt algorithm.
+- Plain-text passwords are not stored in the database.
+- User access is controlled through Administrator and Staff roles.
+- Administrative operations are restricted using role-based permissions.
 
-Never upload your actual database password.
+Never upload your actual database password or expose user credentials.
 
 ## Learning Objectives
 
@@ -207,13 +272,22 @@ Never upload your actual database password.
 - Handling unique and foreign key constraint violations.
 - Retrieving academic results using multiple SQL JOIN operations.
 - Separation of database operations and business logic.
+- Password hashing and verification using Python's scrypt algorithm.
+- Authentication and authorization.
+- Role-based access control.
+- Managing user accounts with PostgreSQL.
+- Implementing secure login and logout workflows.
+- Session management and permission checking.
+- Account activation and deactivation.
+- Restricting administrative operations based on user roles.
+
 ## Future Improvements
 
 - Automated report export to PDF and Excel.
-- Comprehensive system testing and final improvements.
+- Comprehensive automated testing.
+- Login attempt limiting and additional security hardening.
 - Graphical user interface (GUI) or web-based interface.
-- Authentication and role-based access control.
-
+- Deployment and production database configuration.
 ## Author
 
 Ibrahim Adejimi

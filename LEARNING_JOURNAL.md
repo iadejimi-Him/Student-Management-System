@@ -599,3 +599,79 @@
 - README updated locally.
 - Milestone 9 implementation and functional testing completed.
 - GitHub publication: Published.
+---
+
+## Milestone 10: Authentication and Role-Based Access Control
+
+**Date:** 21 December 2026
+
+### Work Completed
+- Created the PostgreSQL `users` table for application user accounts.
+- Implemented password hashing and verification using Python's built-in scrypt algorithm.
+- Created `utils/security.py` for password security operations.
+- Created `models/users.py` for database operations involving user accounts.
+- Created `services/auth_service.py` for authentication and user account management.
+- Implemented secure user login and logout workflows.
+- Implemented Administrator and Staff user roles.
+- Created `utils/permissions.py` to manage role-based permissions.
+- Integrated permission checks into the main application menu and operations.
+- Implemented Administrator-controlled Staff account registration.
+- Implemented user account activation and deactivation.
+- Prevented deactivation of the last active Administrator account.
+- Implemented protection against users deactivating their own accounts.
+- Created `setup_admin.py` for one-time initial Administrator account creation.
+- Integrated authentication into the main application.
+
+### Features Implemented
+1. Secure login and logout.
+2. Password hashing and verification using scrypt.
+3. Administrator and Staff roles.
+4. Role-based access control.
+5. Administrator-controlled Staff registration.
+6. User account activation and deactivation.
+7. Protection of the last active Administrator account.
+8. Permission-controlled application menus.
+9. Initial Administrator account setup.
+
+### Skills Practised
+- Password hashing and verification.
+- Authentication and authorization.
+- Role-based access control (RBAC).
+- Python security utilities.
+- PostgreSQL user account management.
+- Secure login and logout workflows.
+- Session management.
+- Permission checking and access restrictions.
+- Database transactions and exception handling.
+- Integration of authentication into an existing application.
+
+### Testing Results
+- Password hash generation: Passed.
+- Correct password verification: Passed.
+- Incorrect password verification: Passed.
+- Malformed password hash handling: Passed.
+- Administrator login: Passed.
+- Staff login: Passed.
+- Incorrect login credentials: Passed.
+- Staff account registration: Passed.
+- Duplicate username rejection: Passed.
+- Role permission checks: Passed.
+- Administrator-only menu restrictions: Passed.
+- User account activation and deactivation: Passed.
+- Last active Administrator protection: Passed.
+- Python syntax checks: Passed.
+- Main application authentication integration: Passed.
+
+### Current Project Status
+- Student management working.
+- Department management working.
+- Course management working.
+- Enrollment management working.
+- Academic reports and statistics working.
+- Results management working.
+- User authentication and role-based access control implemented.
+- Administrator and Staff account management implemented.
+- Initial Administrator setup implemented.
+- README updated locally.
+- Milestone 10 implementation and functional testing completed.
+- GitHub publication: Pending.
