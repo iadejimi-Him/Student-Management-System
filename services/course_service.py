@@ -101,6 +101,8 @@ def register_course():
     department_id = int(department_id)
 
     # Verify department exists
+
+        # Verify department exists
     department = get_department_by_id(department_id)
 
     if department is None:
@@ -244,10 +246,9 @@ def update_course_information():
     if department_id != old_department_id:
         department = get_department_by_id(department_id)
 
-    if department is None:
-        print("Department not found.")
-        return
-
+        if department is None:
+            print("Department not found.")
+            return
     print("\nUpdated Course Details")
     print(f"Course Code: {course_code}")
     print(f"Course Name: {course_name}")

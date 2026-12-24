@@ -39,6 +39,7 @@ def display_students_per_department():
         print(f"{department[0]}: {department[1]} students")
 
 
+
 def display_courses_per_department():
     """Display the number of courses in each department."""
 
@@ -51,11 +52,11 @@ def display_courses_per_department():
     print("\n===== COURSES PER DEPARTMENT =====")
 
     for department in statistics:
-        student_count = department[1]
+        course_count = department[1]
+        label = "course" if course_count == 1 else "courses"
 
-    label = "student" if student_count == 1 else "students"
+        print(f"{department[0]}: {course_count} {label}")
 
-    print(f"{department[0]}: {student_count} {label}")
 
 
 def display_enrollment_statistics():
