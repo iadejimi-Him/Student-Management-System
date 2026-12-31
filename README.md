@@ -1,12 +1,12 @@
-# Student Management System
+﻿# Student Management System
 
 A command-line Student Management System developed using Python and PostgreSQL.
 
 ## Project Overview
 
-This project manages student records, department information, course information, and student course enrollments through a Python application connected to a PostgreSQL database.
+This project manages student records, department information, course information, student course enrollments, academic results, and user accounts through a Python application connected to a PostgreSQL database.
 
-It is also a practical learning project focused on Python programming, relational database management, SQL queries, database connectivity, and software development practices.
+It is also a practical learning project focused on Python programming, relational database management, SQL queries, database connectivity, application security, automated testing, and software development practices.
 
 ## Technologies Used
 
@@ -14,6 +14,7 @@ It is also a practical learning project focused on Python programming, relationa
 - PostgreSQL
 - psycopg2
 - python-dotenv
+- unittest
 - Git and GitHub
 - Visual Studio Code
 
@@ -79,28 +80,23 @@ It is also a practical learning project focused on Python programming, relationa
 ### Enrollment Management
 
 1. View all student enrollments, including student and course details.
-2. Register students for courses:
+2. Register students for courses using:
    - Academic year
    - Semester
    - Student ID
    - Course ID
 3. Search for enrollments using enrollment ID.
-4. Update enrollment information:
-   - Academic year
-   - Semester
-   - Student ID
-   - Course ID
-5. Delete enrollment records:
-   - Display enrollment details before deletion.
-   - Require user confirmation.
+4. Update enrollment information.
+5. Delete enrollment records with user confirmation.
 6. Validate academic year format and semester selection.
 7. Verify that students and courses exist before registration or updates.
 8. Prevent duplicate enrollment of the same student in the same course, academic year, and semester.
 9. Automatically generate enrollment IDs using PostgreSQL identity columns.
 10. Handle database errors and maintain referential integrity.
+
 ### Academic Reports and Statistics
 
-The system provides a reporting module for retrieving useful academic and administrative information from the PostgreSQL database.
+The system provides a reporting module for retrieving useful academic and administrative information.
 
 1. Generate general system statistics:
    - Total number of students.
@@ -119,7 +115,7 @@ The system provides a reporting module for retrieving useful academic and admini
    - Examination score.
    - Total score.
 6. Use SQL aggregate functions, GROUP BY, LEFT JOIN, and INNER JOIN to generate reports.
-7. Access all reports through the Reports submenu integrated into the main application (Option 9).
+
 ### Results Management
 
 1. Register student academic results using enrollment IDs.
@@ -163,77 +159,145 @@ The application includes an authentication system that controls access based on 
 - Database transactions with commit and rollback handling.
 - Referential integrity through PostgreSQL foreign key constraints.
 
+## Automated Testing
+
+The project includes an automated test suite built with Python's `unittest` framework.
+
+The tests cover:
+
+- Authentication services.
+- Course management services.
+- Department management services.
+- Enrollment management services.
+- Permission checking.
+- Reporting services.
+- Results management services.
+- Security and password handling.
+- Student management services.
+
+**Latest verified test result:** 143 tests passed.
+
+Run the test suite from the project root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Project Structure
+
 ```text
 Student_Management_System/
-│
-├── database/
-│   └── db_connection.py
-│
-├── models/
-│   ├── student.py
-│   ├── departments.py
-│   ├── courses.py
-│   ├── enrollments.py
-│   ├── reports.py
-│   ├── results.py
-│   └── users.py
-│
-├── services/
-│   ├── student_service.py
-│   ├── department_service.py
-│   ├── course_service.py
-│   ├── enrollment_service.py
-│   ├── reports_service.py
-│   ├── results_service.py
-│   └── auth_service.py
-│
-├── utils/
-│   ├── security.py
-│   └── permissions.py
-│
-├── setup_admin.py
-├── main.py
-├── requirements.txt
-├── README.md
-├── LEARNING_JOURNAL.md
-└── .gitignore
+|
+|-- database/
+|   |-- db_connection.py
+|
+|-- models/
+|   |-- student.py
+|   |-- departments.py
+|   |-- courses.py
+|   |-- enrollments.py
+|   |-- reports.py
+|   |-- results.py
+|   |-- users.py
+|
+|-- services/
+|   |-- student_service.py
+|   |-- department_service.py
+|   |-- course_service.py
+|   |-- enrollment_service.py
+|   |-- reports_service.py
+|   |-- results_service.py
+|   |-- auth_service.py
+|
+|-- utils/
+|   |-- security.py
+|   |-- permissions.py
+|
+|-- tests/
+|   |-- __init__.py
+|   |-- test_auth_service.py
+|   |-- test_course_service.py
+|   |-- test_department_service.py
+|   |-- test_enrollment_service.py
+|   |-- test_permissions.py
+|   |-- test_reports_service.py
+|   |-- test_results_service.py
+|   |-- test_security.py
+|   |-- test_student_service.py
+|
+|-- setup_admin.py
+|-- main.py
+|-- requirements.txt
+|-- README.md
+|-- LEARNING_JOURNAL.md
+|-- .gitignore
 ```
+
 ## Setup Instructions
 
-1. Clone this repository.
+### Prerequisites
 
-2. Create and activate a Python virtual environment.
+- Python 3 installed.
+- PostgreSQL installed and running.
+- Git installed.
 
-3. Install dependencies:
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/iadejimi-Him/Student-Management-System.git
+   ```
+
+2. Navigate into the project directory:
+
+   ```bash
+   cd Student-Management-System
+   ```
+
+3. Create a Python virtual environment:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+4. Activate the virtual environment.
+
+   On Windows PowerShell:
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+5. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Create a `.env` file in the project root:
+6. Create a `.env` file in the project root:
 
    ```env
    DB_PASSWORD=your_postgresql_password
    ```
 
-5. Create the PostgreSQL database named `student_management_db`.
+7. Create the PostgreSQL database named `student_management_db`.
 
-6. Ensure all required application tables, including the `users` table, have been created.
+8. Ensure the required application tables and database constraints have been created in PostgreSQL. Database schema initialization is currently a manual prerequisite; the repository does not include an automatic schema setup script.
 
-7. Create the initial Administrator account:
+9. Create the initial Administrator account:
 
    ```bash
    python setup_admin.py
    ```
 
-8. Start the application:
+10. Start the application:
 
-   ```bash
-   python main.py
-   ```
+    ```bash
+    python main.py
+    ```
 
-9. Log in using your Administrator credentials.
+11. Log in using your Administrator credentials.
 
 **Note:** Initial Administrator setup is only permitted when no Administrator account exists.
 
@@ -244,6 +308,7 @@ Student_Management_System/
 - Plain-text passwords are not stored in the database.
 - User access is controlled through Administrator and Staff roles.
 - Administrative operations are restricted using role-based permissions.
+- SQL queries use parameterised statements to help prevent SQL injection.
 
 Never upload your actual database password or expose user credentials.
 
@@ -257,9 +322,8 @@ Never upload your actual database password or expose user credentials.
 - Primary keys, unique constraints and foreign keys.
 - Database identity columns and automatic ID generation.
 - Referential integrity.
-- SQL JOIN operations for retrieving related student and course information.
+- SQL JOIN operations for retrieving related records.
 - Composite unique constraints for preventing duplicate enrollments.
-- Foreign key relationships between students, courses, and enrollments.
 - Validation of academic year and semester inputs.
 - Handling duplicate records using PostgreSQL constraint exceptions.
 - Input validation and error handling.
@@ -268,9 +332,6 @@ Never upload your actual database password or expose user credentials.
 - Academic result management and score processing.
 - Validation of continuous assessment and examination scores.
 - PostgreSQL generated columns for automatic total score calculation.
-- SQL UPDATE and DELETE operations for academic results.
-- Handling unique and foreign key constraint violations.
-- Retrieving academic results using multiple SQL JOIN operations.
 - Separation of database operations and business logic.
 - Password hashing and verification using Python's scrypt algorithm.
 - Authentication and authorization.
@@ -279,15 +340,16 @@ Never upload your actual database password or expose user credentials.
 - Implementing secure login and logout workflows.
 - Session management and permission checking.
 - Account activation and deactivation.
-- Restricting administrative operations based on user roles.
+- Automated testing with Python's unittest framework.
 
 ## Future Improvements
 
 - Automated report export to PDF and Excel.
-- Comprehensive automated testing.
 - Login attempt limiting and additional security hardening.
 - Graphical user interface (GUI) or web-based interface.
+- Database schema initialization script.
 - Deployment and production database configuration.
+
 ## Author
 
 Ibrahim Adejimi
