@@ -8,18 +8,23 @@ load_dotenv()
 
 
 def get_connection():
+    password = os.getenv("DB_PASSWORD")
+
+    if not password:
+        print("Database configuration error: DB_PASSWORD is missing.")
+        return None
+
     try:
         connection = psycopg2.connect(
             host="localhost",
             database="student_management_db",
             user="postgres",
-            password=os.getenv("DB_PASSWORD"),
+            password=password,
             port="5432"
         )
 
-        print("Database connection successful!")
         return connection
 
-    except psycopg2.Error as error:
-        print("Database connection failed:", error)
+    except psycopg2.Error:
+        print("Database connection failed. Please check your database configuration.")
         return None

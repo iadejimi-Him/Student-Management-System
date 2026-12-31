@@ -1,4 +1,4 @@
-﻿from datetime import datetime
+from datetime import datetime
 
 from models.student import (
     register_student,
@@ -33,9 +33,19 @@ def register_new_student():
         print("Invalid gender. Choose Male, Female, Other.")
         return
 
+    if date_of_birth:
+       try:
+        datetime.strptime(date_of_birth, "%Y-%m-%d")
+       except ValueError:
+        print("Invalid date of birth. Use YYYY-MM-DD format.")
+        return
 
     try:
-        department_id = int(department_id)
+       department_id = int(department_id)
+
+       if department_id <= 0:
+           print("Department ID must be a positive number.")
+           return
 
     except ValueError:
         print("Department ID must be a number.")
@@ -49,8 +59,7 @@ def register_new_student():
         department_id,
         gender or None,
         date_of_birth
-    )
-
+)
 
     if student_id is not None:
         print("\nStudent registered successfully!")
@@ -178,10 +187,15 @@ def update_student_information():
 
     if field == "department_id":
         try:
-            new_value = int(new_value)
+           new_value = int(new_value)
+
+           if new_value <= 0:
+              print("Department ID must be a positive number.")
+              return
+
         except ValueError:
-            print("Department ID must be a number.")
-            return
+              print("Department ID must be a number.")
+              return
 
     if field == "gender" and new_value not in ("Male", "Female", "Other"):
         print("Invalid gender. Choose Male, Female or Other.")
@@ -200,16 +214,22 @@ def update_student_information():
     result = update_student(student_number, field, new_value)
 
     if result:
-        print("\nUpdated student details:")
+        print("\nStudent details updated successfully.")
+
         updated_student = search_student(student_number)
 
-        print("First Name:", updated_student[2])
-        print("Last Name:", updated_student[3])
-        print("Email:", updated_student[4] or "N/A")
-        print("Department ID:", updated_student[5])
-        print("Gender:", updated_student[6] or "N/A")
-        print("Date of Birth:", updated_student[7] or "N/A")
-
+        if updated_student is not None:
+            print("\n===== UPDATED STUDENT DETAILS =====")
+            print("First Name:", updated_student[2])
+            print("Last Name:", updated_student[3])
+            print("Email:", updated_student[4] or "N/A")
+            print("Department ID:", updated_student[5])
+            print("Gender:", updated_student[6] or "N/A")
+            print("Date of Birth:", updated_student[7] or "N/A")
+        else:
+            print("Unable to retrieve the updated student details.")
+    else:
+        print("Student information could not be updated.")
 
 def delete_student_record():
 

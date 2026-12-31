@@ -10,6 +10,8 @@ def get_student_statistics():
     if conn is None:
         return None
 
+    cursor = None
+
     try:
         cursor = conn.cursor()
 
@@ -22,18 +24,20 @@ def get_student_statistics():
         """
 
         cursor.execute(query)
+
         statistics = cursor.fetchone()
 
         return statistics
 
-    except Exception as e:
-        print(f"Error retrieving student statistics: {e}")
+    except Exception:
+        print("Unable to retrieve student statistics. Please try again.")
         return None
 
     finally:
-        if conn:
+        if cursor is not None:
             cursor.close()
-            conn.close()
+
+        conn.close()
 
 
 def get_students_per_department():
@@ -43,6 +47,8 @@ def get_students_per_department():
 
     if conn is None:
         return None
+
+    cursor = None
 
     try:
         cursor = conn.cursor()
@@ -62,18 +68,20 @@ def get_students_per_department():
         """
 
         cursor.execute(query)
+
         department_statistics = cursor.fetchall()
 
         return department_statistics
 
-    except Exception as e:
-        print(f"Error retrieving students per department: {e}")
+    except Exception:
+        print("Unable to retrieve students per department. Please try again.")
         return None
 
     finally:
-        if conn:
+        if cursor is not None:
             cursor.close()
-            conn.close()
+
+        conn.close()
 
 
 def get_courses_per_department():
@@ -83,6 +91,8 @@ def get_courses_per_department():
 
     if conn is None:
         return None
+
+    cursor = None
 
     try:
         cursor = conn.cursor()
@@ -102,27 +112,31 @@ def get_courses_per_department():
         """
 
         cursor.execute(query)
+
         course_statistics = cursor.fetchall()
 
         return course_statistics
 
-    except Exception as e:
-        print(f"Error retrieving courses per department: {e}")
+    except Exception:
+        print("Unable to retrieve courses per department. Please try again.")
         return None
 
     finally:
-        if conn:
+        if cursor is not None:
             cursor.close()
-            conn.close()
+
+        conn.close()
 
 
 def get_enrollment_statistics():
-    """Retrieve enrollment totals by academic year and semester."""
+    """Retrieve enrollment statistics grouped by academic year and semester."""
 
     conn = get_connection()
 
     if conn is None:
         return None
+
+    cursor = None
 
     try:
         cursor = conn.cursor()
@@ -131,7 +145,7 @@ def get_enrollment_statistics():
             SELECT
                 academic_year,
                 semester,
-                COUNT(enrollment_id) AS total_enrollments
+                COUNT(*) AS total_enrollments
             FROM enrollments
             GROUP BY
                 academic_year,
@@ -142,68 +156,58 @@ def get_enrollment_statistics():
         """
 
         cursor.execute(query)
+
         enrollment_statistics = cursor.fetchall()
 
         return enrollment_statistics
 
-    except Exception as e:
-        print(f"Error retrieving enrollment statistics: {e}")
+    except Exception:
+        print("Unable to retrieve enrollment statistics. Please try again.")
         return None
 
     finally:
-        if conn:
+        if cursor is not None:
             cursor.close()
-            conn.close()
+
+        conn.close()
 
 
 def get_academic_performance_report():
-    """Retrieve student academic performance across enrolled courses."""
+    """Retrieve academic performance statistics."""
 
     conn = get_connection()
 
     if conn is None:
         return None
 
+    cursor = None
+
     try:
         cursor = conn.cursor()
 
         query = """
             SELECT
-                s.student_number,
-                s.first_name,
-                s.last_name,
-                d.department_name,
-                c.course_code,
-                c.course_name,
-                e.academic_year,
-                e.semester,
-                r.ca_score,
-                r.exam_score,
-                r.total_score
-            FROM results r
-            INNER JOIN enrollments e
-                ON r.enrollment_id = e.enrollment_id
-            INNER JOIN students s
-                ON e.student_id = s.student_id
-            INNER JOIN courses c
-                ON e.course_id = c.course_id
-            INNER JOIN departments d
-                ON s.department_id = d.department_id
-            ORDER BY
-                s.student_number,
-                c.course_code;
+                COUNT(*) AS total_results,
+                ROUND(AVG(total_score), 2) AS average_score,
+                MAX(total_score) AS highest_score,
+                MIN(total_score) AS lowest_score,
+                COUNT(*) FILTER (WHERE total_score >= 50) AS passed,
+                COUNT(*) FILTER (WHERE total_score < 50) AS failed
+            FROM results;
         """
 
         cursor.execute(query)
-        performance_records = cursor.fetchall()
 
-        return performance_records
+        performance_statistics = cursor.fetchone()
 
-    except Exception as e:
-        print(f"Error retrieving academic performance: {e}")
+        return performance_statistics
+
+    except Exception:
+        print("Unable to retrieve academic performance report. Please try again.")
         return None
 
     finally:
-        if conn:
+        if cursor is not None:
             cursor.close()
-            conn.close()
+
+        conn.close()

@@ -2,6 +2,7 @@
 from database.db_connection import get_connection
 
 
+
 def get_all_departments():
 
     connection = get_connection()
@@ -29,8 +30,8 @@ def get_all_departments():
 
         return departments
 
-    except Exception as error:
-        print("Error retrieving departments:", error)
+    except Exception:
+        print("Unable to retrieve departments. Please try again.")
         return None
 
     finally:
@@ -38,6 +39,8 @@ def get_all_departments():
             cursor.close()
 
         connection.close()
+
+
 
 
 def add_department(department_name, department_code):
@@ -69,9 +72,9 @@ def add_department(department_name, department_code):
 
         return department_id
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error adding department:", error)
+        print("Unable to register department. Please check the supplied information.")
         return None
 
     finally:
@@ -79,6 +82,7 @@ def add_department(department_name, department_code):
             cursor.close()
 
         connection.close()
+
 
 def get_department_by_id(department_id):
 
@@ -107,8 +111,8 @@ def get_department_by_id(department_id):
 
         return department
 
-    except Exception as error:
-        print("Error searching for department:", error)
+    except Exception:
+        print("Unable to retrieve department information. Please try again.")
         return None
 
     finally:
@@ -144,15 +148,16 @@ def update_department(department_id, department_name, department_code):
 
         if cursor.rowcount == 0:
             connection.rollback()
+            print("No department record was updated.")
             return False
 
         connection.commit()
 
         return True
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error updating department:", error)
+        print("Unable to update department. Please check the supplied information.")
         return False
 
     finally:
@@ -183,15 +188,19 @@ def delete_department(department_id):
 
         if cursor.rowcount == 0:
             connection.rollback()
+            print("No department record was deleted.")
             return False
 
         connection.commit()
 
         return True
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error deleting department:", error)
+        print(
+            "Unable to delete department. "
+            "It may be linked to existing students or courses."
+        )
         return False
 
     finally:

@@ -4,6 +4,7 @@ from psycopg2 import errors
 
 
 def get_all_results():
+
     connection = get_connection()
 
     if connection is None:
@@ -39,22 +40,24 @@ def get_all_results():
         """
 
         cursor.execute(query)
+
         results = cursor.fetchall()
 
         return results
 
-    except Exception as error:
-        print("Error retrieving results:", error)
+    except Exception:
+        print("Unable to retrieve results. Please try again.")
         return None
 
     finally:
         if cursor is not None:
             cursor.close()
+
         connection.close()
 
 
-
 def add_result(enrollment_id, ca_score, exam_score):
+
     connection = get_connection()
 
     if connection is None:
@@ -91,18 +94,19 @@ def add_result(enrollment_id, ca_score, exam_score):
         print("A result already exists for this enrollment.")
         return None
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error registering result:", error)
+        print("Result registration failed. Please check the supplied information.")
         return None
 
     finally:
         if cursor is not None:
             cursor.close()
+
         connection.close()
 
-
 def get_result_by_id(result_id):
+
     connection = get_connection()
 
     if connection is None:
@@ -138,20 +142,23 @@ def get_result_by_id(result_id):
         """
 
         cursor.execute(query, (result_id,))
+
         result = cursor.fetchone()
 
         return result
 
-    except Exception as error:
-        print("Error searching for result:", error)
+    except Exception:
+        print("Unable to retrieve result information. Please try again.")
         return None
 
     finally:
         if cursor is not None:
             cursor.close()
+
         connection.close()
 
 def update_result(result_id, ca_score, exam_score):
+
     connection = get_connection()
 
     if connection is None:
@@ -180,16 +187,16 @@ def update_result(result_id, ca_score, exam_score):
 
         if updated_result is None:
             connection.rollback()
-            print("Result not found.")
+            print("No result record was updated.")
             return False
 
         connection.commit()
 
         return True
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error updating result:", error)
+        print("Result update failed. Please check the supplied information.")
         return False
 
     finally:
@@ -199,6 +206,7 @@ def update_result(result_id, ca_score, exam_score):
         connection.close()
 
 def delete_result(result_id):
+
     connection = get_connection()
 
     if connection is None:
@@ -221,16 +229,16 @@ def delete_result(result_id):
 
         if deleted_result is None:
             connection.rollback()
-            print("Result not found.")
+            print("No result record was deleted.")
             return False
 
         connection.commit()
 
         return True
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error deleting result:", error)
+        print("Result deletion failed. Please try again.")
         return False
 
     finally:

@@ -2,20 +2,17 @@ from database.db_connection import get_connection
 
 
 def get_all_courses():
-    connection = None
+
+    connection = get_connection()
+
+    if connection is None:
+        return None
+
     cursor = None
 
     try:
-        # Establish database connection
-        connection = get_connection()
-
-        if connection is None:
-            return None
-
-        # Create database cursor
         cursor = connection.cursor()
 
-        # Retrieve all courses with their department names
         query = """
             SELECT
                 c.course_id,
@@ -24,31 +21,27 @@ def get_all_courses():
                 c.course_unit,
                 c.department_id,
                 d.department_name
-            FROM courses c
-            JOIN departments d
+            FROM public.courses c
+            JOIN public.departments d
                 ON c.department_id = d.department_id
             ORDER BY c.course_id;
         """
 
         cursor.execute(query)
 
-        # Fetch all matching records
         courses = cursor.fetchall()
 
         return courses
 
-    except Exception as e:
-        print(f"Error retrieving courses: {e}")
+    except Exception:
+        print("Unable to retrieve courses. Please try again.")
         return None
 
     finally:
-        if cursor:
+        if cursor is not None:
             cursor.close()
 
-        if connection:
-            connection.close()
-
-
+        connection.close()
 
 def add_course(course_code, course_name, course_unit, department_id):
 
@@ -84,9 +77,9 @@ def add_course(course_code, course_name, course_unit, department_id):
 
         return course_id
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error adding course:", error)
+        print("Unable to register course. Please check the supplied information.")
         return None
 
     finally:
@@ -94,7 +87,6 @@ def add_course(course_code, course_name, course_unit, department_id):
             cursor.close()
 
         connection.close()
-
 
 def get_course_by_id(course_id):
 
@@ -128,8 +120,8 @@ def get_course_by_id(course_id):
 
         return course
 
-    except Exception as error:
-        print("Error retrieving course:", error)
+    except Exception:
+        print("Unable to retrieve course information. Please try again.")
         return None
 
     finally:
@@ -168,15 +160,16 @@ def update_course(course_id, course_code, course_name, course_unit, department_i
 
         if cursor.rowcount == 0:
             connection.rollback()
+            print("No course record was updated.")
             return False
 
         connection.commit()
 
         return True
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error updating course:", error)
+        print("Course update failed. Please check the supplied information.")
         return False
 
     finally:
@@ -207,15 +200,16 @@ def delete_course(course_id):
 
         if cursor.rowcount == 0:
             connection.rollback()
+            print("No course record was deleted.")
             return False
 
         connection.commit()
 
         return True
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        print("Error deleting course:", error)
+        print("Course deletion failed. The course may have existing enrollment records.")
         return False
 
     finally:

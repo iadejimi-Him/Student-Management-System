@@ -1,3 +1,4 @@
+
 import unittest
 from unittest.mock import patch
 
@@ -50,7 +51,9 @@ class TestStudentService(unittest.TestCase):
         )
 
     @patch("services.student_service.register_student")
-    @patch("builtins.input", side_effect=["", "Amina", "Yusuf", "", "2", "Female", ""])
+    @patch("builtins.input", side_effect=[
+        "", "Amina", "Yusuf", "", "2", "Female", ""
+    ])
     def test_registration_rejects_missing_required_fields(
         self, mock_input, mock_register
     ):
@@ -74,6 +77,28 @@ class TestStudentService(unittest.TestCase):
         "ATBU/2025/001", "Amina", "Yusuf", "", "2", "Unknown", ""
     ])
     def test_registration_rejects_invalid_gender(
+        self, mock_input, mock_register
+    ):
+        register_new_student()
+
+        mock_register.assert_not_called()
+
+    @patch("services.student_service.register_student")
+    @patch("builtins.input", side_effect=[
+        "ATBU/2025/002", "John", "Doe", "", "0", "Male", ""
+    ])
+    def test_registration_rejects_zero_department_id(
+        self, mock_input, mock_register
+    ):
+        register_new_student()
+
+        mock_register.assert_not_called()
+
+    @patch("services.student_service.register_student")
+    @patch("builtins.input", side_effect=[
+        "ATBU/2025/003", "Jane", "Doe", "", "-2", "Female", ""
+    ])
+    def test_registration_rejects_negative_department_id(
         self, mock_input, mock_register
     ):
         register_new_student()
@@ -127,8 +152,14 @@ class TestStudentService(unittest.TestCase):
         self, mock_input, mock_update, mock_search
     ):
         updated_student = (
-            1, "ATBU/2025/001", "Fatima", "Yusuf",
-            "amina@example.com", 2, "Female", "2002-05-10"
+            1,
+            "ATBU/2025/001",
+            "Fatima",
+            "Yusuf",
+            "amina@example.com",
+            2,
+            "Female",
+            "2002-05-10"
         )
 
         mock_search.side_effect = [self.student, updated_student]
@@ -138,6 +169,25 @@ class TestStudentService(unittest.TestCase):
         mock_update.assert_called_once_with(
             "ATBU/2025/001", "first_name", "Fatima"
         )
+
+    @patch("services.student_service.search_student")
+    @patch("services.student_service.update_student")
+    @patch("builtins.input", side_effect=[
+        "ATBU/2025/001", "1", "Fatima"
+    ])
+    def test_update_success_when_follow_up_search_fails(
+        self, mock_input, mock_update, mock_search
+    ):
+        mock_search.side_effect = [self.student, None]
+        mock_update.return_value = True
+
+        update_student_information()
+
+        mock_update.assert_called_once_with(
+            "ATBU/2025/001", "first_name", "Fatima"
+        )
+
+        self.assertEqual(mock_search.call_count, 2)
 
     @patch("services.student_service.search_student")
     @patch("services.student_service.update_student")
@@ -173,6 +223,34 @@ class TestStudentService(unittest.TestCase):
         "ATBU/2025/001", "9"
     ])
     def test_update_rejects_invalid_field_choice(
+        self, mock_input, mock_update, mock_search
+    ):
+        mock_search.return_value = self.student
+
+        update_student_information()
+
+        mock_update.assert_not_called()
+
+    @patch("services.student_service.search_student")
+    @patch("services.student_service.update_student")
+    @patch("builtins.input", side_effect=[
+        "ATBU/2025/001", "4", "0"
+    ])
+    def test_update_rejects_zero_department_id(
+        self, mock_input, mock_update, mock_search
+    ):
+        mock_search.return_value = self.student
+
+        update_student_information()
+
+        mock_update.assert_not_called()
+
+    @patch("services.student_service.search_student")
+    @patch("services.student_service.update_student")
+    @patch("builtins.input", side_effect=[
+        "ATBU/2025/001", "4", "-2"
+    ])
+    def test_update_rejects_negative_department_id(
         self, mock_input, mock_update, mock_search
     ):
         mock_search.return_value = self.student
