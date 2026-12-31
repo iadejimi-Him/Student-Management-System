@@ -674,4 +674,130 @@
 - Initial Administrator setup implemented.
 - README updated locally.
 - Milestone 10 implementation and functional testing completed.
-- GitHub publication: Pending.
+- GitHub publication: Published.
+Commit:08ce7e4(add user authentication and role-based access control).
+
+## Milestone 11: Automated Testing
+
+**Date:** 29 December 2026
+
+### Work Completed
+- Established an automated testing structure using Python's built-in `unittest` framework.
+- Created test modules for authentication, course management, department management, enrollment management, permissions, reports, results, security, and student management.
+- Implemented unit tests for application service functions.
+- Used mock objects to isolate application logic from PostgreSQL database operations.
+- Tested successful operations, invalid inputs, unsuccessful requests, and database-related error handling.
+- Tested authentication workflows and role-based permissions.
+- Tested password hashing and verification.
+- Identified and corrected issues discovered during testing.
+- Improved test organization and naming consistency.
+- Executed the complete automated test suite.
+
+### Features and Testing Coverage
+1. Automated testing of student services.
+2. Automated testing of department services.
+3. Automated testing of course services.
+4. Automated testing of enrollment services.
+5. Automated testing of reports services.
+6. Automated testing of results services.
+7. Automated testing of authentication services.
+8. Automated testing of role-based permissions.
+9. Automated testing of password security functions.
+10. Mocking database operations to test application logic independently.
+
+### Skills Practised
+- Python's `unittest` framework.
+- Unit testing and test case organization.
+- Mocking and patching with `unittest.mock`.
+- Testing application service layers.
+- Testing authentication and authorization.
+- Testing security functions.
+- Identifying and debugging software defects.
+- Regression testing.
+- Running automated test suites from the command line.
+
+### Testing Results
+- Student service tests: Passed.
+- Department service tests: Passed.
+- Course service tests: Passed.
+- Enrollment service tests: Passed.
+- Reports service tests: Passed.
+- Results service tests: Passed.
+- Authentication service tests: Passed.
+- Permission tests: Passed.
+- Security tests: Passed.
+- Full automated test suite: 138 tests passed.
+
+### Current Project Status
+- Automated test suite established.
+- Core application services covered by unit tests.
+- Authentication and permission checks tested.
+- Security utilities tested.
+- Regression testing integrated into the development workflow.
+- Milestone 11 implementation and testing completed.
+- GitHub publication: Published.
+- Commit: `c183395` (Add automated unit tests for application services).
+
+---
+
+## Milestone 12: Application Validation and Error Handling
+
+**Date:** 30 December 2026
+
+### Work Completed
+- Reviewed application model and service functions for validation and error-handling consistency.
+- Improved database error handling across student, department, course, enrollment, results, and reports operations.
+- Reviewed database connection handling and transaction management.
+- Improved handling of database exceptions to ensure failed operations do not leave incomplete transactions.
+- Reviewed input validation across application services.
+- Updated automated tests to cover the improved validation and database error-handling behaviour.
+- Executed the complete automated test suite after the changes.
+- Checked the application for Python compilation errors.
+- Verified Git whitespace and patch consistency.
+- Committed and pushed the completed changes to GitHub.
+
+### Improvements Completed
+1. Improved input validation across application operations.
+2. Improved database exception handling.
+3. Improved transaction rollback handling for failed database operations.
+4. Improved consistency in handling unsuccessful database operations.
+5. Expanded automated test coverage for validation and error-handling scenarios.
+6. Verified application compilation and test execution.
+
+### Skills Practised
+- Python exception handling.
+- PostgreSQL transaction management.
+- Database connection management.
+- Input validation.
+- Unit testing and regression testing.
+- Debugging database-related application errors.
+- Code review and maintenance.
+- Git diff inspection and commit management.
+- Publishing project improvements to GitHub.
+
+### Testing Results
+- Full automated test suite: 143 tests passed.
+- Python project compilation using `python -m compileall -q .`: Passed.
+- Git whitespace validation using `git diff --check`: Passed.
+- Database error-handling tests: Passed.
+- Application validation tests: Passed.
+- No test failures reported.
+
+### Current Project Status
+- Student management implemented.
+- Department management implemented.
+- Course management implemented.
+- Enrollment management implemented.
+- Academic reports and statistics implemented.
+- Results management implemented.
+- Authentication and role-based access control implemented.
+- Automated unit testing implemented.
+- Application validation and database error handling improved.
+- Administrator and Staff access restrictions manually verified.
+- Administrator login and application navigation manually tested.
+- Staff login, restricted menu access, and logout manually tested.
+- Application exit manually tested.
+- All 143 automated tests passing.
+- Milestone 12 implementation and testing completed.
+- GitHub publication: Published.
+- Commit: `5e06d32` (Improve application validation and database error handling).
